@@ -1,0 +1,126 @@
+/* Brand look for Superset 6.1. Change the colors in :root to match your logo. */
+:root {
+  --brand-blue-1: #0a3f94;
+  --brand-blue-2: #0b5fb8;
+  --brand-blue-3: #0a6cbf;
+  --brand-sky: #6fd0f3;
+  --brand-orange: #ff7a00;
+  --brand-accent: linear-gradient(90deg, #6fd0f3, #0ea5e9 45%, #ffa900 80%, #ff7a00);
+}
+
+/* ---------- Navbar: brand blue in both modes ---------- */
+header.top {
+  background: linear-gradient(100deg, var(--brand-blue-1), var(--brand-blue-2) 60%, var(--brand-blue-3)) !important;
+  border-bottom: 0 !important;
+  position: relative;
+}
+header.top::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: var(--brand-accent);
+  pointer-events: none;
+}
+header.top .ant-menu,
+header.top .ant-row,
+header.top .ant-col { background: transparent !important; border-bottom: 0 !important; }
+header.top .ant-menu-title-content,
+header.top .ant-menu-title-content a,
+header.top .ant-menu-submenu-title,
+header.top .anticon,
+header.top a { color: #fff !important; }
+header.top a:focus-visible,
+header.top [role='menuitem']:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 8px; }
+
+/* Hover and current section share one pill shape. Superset's own underline is off. */
+header.top .main-nav > .ant-menu-item::after,
+header.top .main-nav > .ant-menu-submenu::after { display: none !important; }
+header.top .main-nav > .ant-menu-item,
+header.top .main-nav > .ant-menu-submenu { position: relative; background: transparent !important; }
+header.top .main-nav > .ant-menu-item::before,
+header.top .main-nav > .ant-menu-submenu::before {
+  content: '';
+  position: absolute;
+  inset: 10px 4px 11px;
+  border-radius: 8px;
+  background: transparent;
+  pointer-events: none;
+  transition: background 0.15s;
+}
+header.top .main-nav > .ant-menu-item:hover::before,
+header.top .main-nav > .ant-menu-submenu:hover::before { background: rgba(2, 20, 60, 0.18); }
+
+[data-brand-section='home'] header.top .main-nav > li:has(a[href*='/superset/welcome'])::before,
+[data-brand-section='dashboards'] header.top .main-nav > li:has(a[href*='/dashboard/list'])::before,
+[data-brand-section='charts'] header.top .main-nav > li:has(a[href*='/chart/list'])::before,
+[data-brand-section='datasets'] header.top .main-nav > li:has(a[href*='/tablemodelview/list'])::before,
+[data-brand-section='sql'] header.top .main-nav > li:has([data-menu-id$='-SQL'])::before {
+  background: #fff !important;
+}
+[data-brand-section='home'] header.top .main-nav > li a[href*='/superset/welcome'],
+[data-brand-section='dashboards'] header.top .main-nav > li a[href*='/dashboard/list'],
+[data-brand-section='charts'] header.top .main-nav > li a[href*='/chart/list'],
+[data-brand-section='datasets'] header.top .main-nav > li a[href*='/tablemodelview/list'],
+[data-brand-section='sql'] header.top .main-nav > li [data-menu-id$='-SQL'] :is(.ant-menu-title-content, .anticon) {
+  color: var(--brand-blue-1) !important;
+  font-weight: 600;
+}
+header.top .main-nav > li > * { position: relative; }
+/* Stacked menu on phones */
+@media (max-width: 767px) {
+  header.top .main-nav > .ant-menu-item::before,
+  header.top .main-nav > .ant-menu-submenu::before { inset: 1px 4px; }
+}
+
+/* ---------- Dashboard cards ---------- */
+.dashboard .dashboard-component-chart-holder {
+  border-radius: 14px;
+  border: 1px solid rgba(14, 116, 190, 0.16);
+  box-shadow: 0 1px 2px rgba(2, 27, 82, 0.06), 0 8px 24px -12px rgba(2, 27, 82, 0.22);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.dashboard .dashboard-component-chart-holder:hover {
+  border-color: rgba(14, 165, 233, 0.55);
+  box-shadow: 0 2px 4px rgba(2, 27, 82, 0.08), 0 16px 32px -14px rgba(2, 27, 82, 0.35);
+}
+
+/* ---------- Sign-in page ---------- */
+[data-test='login-form'] {
+  position: fixed;
+  inset: 56px 0 0 0;
+  height: auto !important;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  overflow: auto;
+  background: #0a3f94 url('login-bg.svg') center / cover no-repeat;
+}
+[data-test='login-form']::before {
+  content: '';
+  flex: none;
+  width: 168px;
+  height: 168px;
+  background: url('badge.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0 28px rgba(56, 189, 248, 0.45));
+}
+[data-test='login-form'] .ant-card {
+  flex: none;
+  margin-top: 0;
+  border: 1px solid rgba(111, 208, 243, 0.35);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(2, 20, 60, 0.6);
+}
+[data-test='login-form'] .ant-card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: var(--brand-accent);
+}
+@media (max-height: 760px) {
+  [data-test='login-form']::before { width: 104px; height: 104px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard .dashboard-component-chart-holder { transition: none; }
+}

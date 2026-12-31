@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Superset Branding: Animated Guide | Your Brand</title>
+<link rel="icon" href="../custom_assets/favicon.svg" type="image/svg+xml" />
+<style>
+:root {
+  --page: #162540; --card: #1e3050; --raised: #293e63; --deep: #101c33; --line: #3a5380;
+  --text: #f1f6fd; --soft: #b9c8e0; --sky: #7dd3fc; --orange: #ff9a3d; --green: #6ee7b7; --red: #fca5a5;
+  --accent: linear-gradient(90deg, #6fd0f3, #0ea5e9 45%, #ffa900 80%, #ff7a00);
+  --mono: 'Cascadia Code', Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+body { font: 17px/1.5 'Segoe UI', system-ui, sans-serif; background: var(--page); color: var(--text); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+code { font-family: var(--mono); font-size: .9em; }
+h2 { font-size: 1.65rem; line-height: 1.2; text-wrap: balance; }
+.lead { color: var(--soft); margin: 4px 0 18px; max-width: 70ch; }
+
+.top { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 9px 24px 12px; background: linear-gradient(100deg, #0a3f94, #0b5fb8 60%, #0a6cbf); }
+.top::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); }
+.top img { height: 38px; display: block; }
+.top h1 { font-size: 1.08rem; font-weight: 600; margin-right: auto; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.tabs button { border: 0; background: transparent; padding: 7px 12px; border-radius: 8px; transition: background .15s; }
+.tabs button:hover { background: rgba(2, 20, 60, .25); }
+.tabs button[aria-selected=true] { background: #fff; color: #0a3f94; font-weight: 600; }
+main { max-width: 1280px; margin: 0 auto; padding: 22px 24px 40px; }
+.tipbtn { border: 1px solid rgba(255, 255, 255, .45); background: transparent; border-radius: 8px; padding: 5px 11px; font-size: .88rem; }
+.tipbtn:hover { background: rgba(2, 20, 60, .25); }
+.notips .tip { display: none; }
+.notips h2:has(+ .tip) { margin-bottom: 18px; }
+.panel { display: none; scroll-margin-top: 300px; }
+.panel.on { display: block; animation: rise .35s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+.btn { border: 1px solid var(--line); background: var(--raised); padding: 8px 18px; border-radius: 9px; transition: background .15s, transform .1s; }
+.btn:hover { background: #34507f; }
+.btn:active { transform: scale(.97); }
+.btn.main { background: #5cbdf8; border-color: #5cbdf8; color: #0b1b3b; font-weight: 600; }
+.btn.main:hover { background: #8bd2fb; }
+.btn:disabled { opacity: .45; cursor: default; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.hint { color: var(--soft); font-size: .85rem; }
+kbd { font: .8rem var(--mono); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+
+/* ---- Tab 1: concept ---- */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1.15fr); align-items: center; min-height: 340px; }
+.host { background: var(--card); border-radius: 14px; padding: 18px; }
+.host h3, .box h3 { font-size: 1rem; margin-bottom: 12px; }
+.chip { display: flex; align-items: center; gap: 10px; background: var(--raised); border: 1px solid transparent; border-radius: 9px; padding: 9px 12px; margin-top: 8px; font: .92rem var(--mono); transition: border-color .3s, background .3s, opacity .3s; overflow-wrap: anywhere; }
+.chip::before { content: ''; flex: none; width: 18px; height: 14px; border-radius: 3px; background: #ffc248; }
+.chip.file::before { width: 13px; height: 17px; background: var(--sky); }
+.chip.hot { border-color: var(--orange); background: #3a4a68; }
+.thumbs { display: flex; gap: 14px; padding: 9px 0 2px 38px; }
+.thumbs img { height: 34px; }
+.wire { height: 4px; background: repeating-linear-gradient(90deg, var(--line) 0 9px, transparent 9px 18px); }
+.stage[data-phase='3'] .wire { background: repeating-linear-gradient(90deg, var(--green) 0 12px, transparent 12px 20px); animation: flow .7s linear infinite; }
+@keyframes flow { to { background-position: 20px 0; } }
+.box { position: relative; border: 5px solid #6d86b3; border-radius: 12px; background: var(--deep); padding: 18px 18px 18px 74px; }
+.window { position: absolute; left: -5px; top: 50%; width: 44px; height: 116px; margin-top: -58px; border-radius: 0 10px 10px 0; display: grid; place-items: center; writing-mode: vertical-rl; font-size: .8rem; opacity: 0; transition: opacity .4s, background .4s; border: 2px dashed var(--orange); border-left: 0; color: var(--orange); }
+.stage[data-phase='1'] .window, .stage[data-phase='2'] .window { opacity: 1; }
+.stage[data-phase='3'] .window { opacity: 1; border: 2px solid var(--green); border-left: 0; color: #0b2b22; background: var(--green); font-weight: 600; }
+.mini { border-radius: 9px; overflow: hidden; background: #f4f6f8; color: #27313f; }
+.mini .bar { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; background: #fff; border-bottom: 1px solid #d9dfe7; font-weight: 600; transition: background .5s; }
+.mini .bar img { height: 30px; display: none; }
+.mini .bar img.def { height: 24px; display: block; }
+.mini .body { display: flex; align-items: flex-end; gap: 10px; height: 118px; padding: 14px; }
+.mini .body i { flex: 1; border-radius: 4px 4px 0 0; background: #b7c0cc; transition: background .6s; }
+.stage[data-phase='3'] .mini .bar { background: linear-gradient(100deg, #0a3f94, #0a6cbf); }
+.stage[data-phase='3'] .mini .bar img { display: block; }
+.stage[data-phase='3'] .mini .bar span { display: none; }
+.stage[data-phase='3'] .mini i:nth-child(1) { background: #0284c7; }
+.stage[data-phase='3'] .mini i:nth-child(2) { background: #ea6a00; }
+.stage[data-phase='3'] .mini i:nth-child(3) { background: #db4c86; }
+.stage[data-phase='3'] .mini i:nth-child(4) { background: #c2850c; }
+.box.leave { animation: leave .55s ease-in forwards; }
+.box.enter { animation: enter .6s cubic-bezier(.2, .9, .3, 1); }
+.box.shake { animation: shake .5s; }
+@keyframes leave { to { transform: translateY(70px) rotate(4deg); opacity: 0; } }
+@keyframes enter { from { transform: translateY(-80px); opacity: 0; } }
+@keyframes shake { 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+.phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 14px; }
+.phases button { text-align: left; background: var(--card); border: 1px solid transparent; border-radius: 12px; padding: 12px 16px; }
+.phases b { display: block; font-size: 1.2rem; }
+.phases span { color: var(--soft); font-size: .95rem; }
+.phases button.on { background: #0b5fb8; border-color: var(--sky); }
+.phases button.on span { color: #fff; }
+.say { min-height: 3.2em; font-size: 1.12rem; max-width: 62ch; margin-bottom: 8px; }
+
+/* ---- Tab 2: layers ---- */
+.layers { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 26px; align-items: start; }
+.layers ol { list-style: none; padding: 0; display: grid; gap: 10px; }
+.layers li button { width: 100%; text-align: left; background: var(--card); border: 1px solid transparent; border-radius: 12px; padding: 13px 16px; transition: background .2s; }
+.layers li button:hover { background: var(--raised); }
+.layers li button.on { background: #0b5fb8; border-color: var(--sky); }
+.layers em { float: right; margin-left: 12px; }
+.layers em img, .layers em i { display: block; width: 46px; height: 46px; border-radius: 50%; }
+.layers em img { border-radius: 0; }
+.layers b { display: block; font-size: 1.12rem; }
+.layers li span { display: block; color: var(--soft); }
+.layers li code { color: var(--sky); overflow-wrap: anywhere; }
+.layers li .on span, .layers li .on code { color: #fff; }
+
+/* ---- Superset mock, shared by the Layers and Simulator tabs ---- */
+.browser { border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px -14px rgba(3, 10, 28, .8); }
+.chrome { background: var(--deep); padding: 8px 12px; display: flex; gap: 10px; font-size: .85rem; }
+.chrome .t { display: flex; align-items: center; gap: 7px; background: var(--raised); padding: 4px 12px; border-radius: 7px; white-space: nowrap; }
+.chrome .t img, .chrome .t i { width: 16px; height: 16px; border-radius: 4px; }
+.chrome .u { flex: 1; min-width: 0; font-family: var(--mono); color: var(--soft); padding: 4px 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ss { --bg: #eef5fc; --cd: #fff; --tx: #17263d; --mu: #5b6776; --bd: #d5e2ef; --pr: #0369a1; --on: #fff; --n1: #0a3f94; --n2: #0a6cbf; --rad: 10px; position: relative; min-height: 400px; background: var(--bg); color: var(--tx); transition: background .4s, color .4s; }
+.ss.dark { --bg: #162540; --cd: #1e3050; --tx: #e6eefa; --mu: #b4c2d9; --bd: #344b73; --on: #0b1b3b; }
+.ss.dark.deep { --bg: #061129; --cd: #0b1b3b; --bd: #132a58; }
+.ss .nav { position: relative; display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 6px 14px 9px; background: linear-gradient(100deg, var(--n1), var(--n2)); color: #fff; flex-wrap: wrap; }
+.ss .nav::after { content: ''; position: absolute; inset: auto 0 0; height: 3px; background: var(--accent); }
+.ss .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-right: 10px; }
+.ss .brand img { height: 32px; }
+.ss .mark { width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--n1); display: grid; place-items: center; font-size: .82rem; }
+.ss .nav button { border: 0; background: transparent; border-radius: 7px; padding: 4px 11px; font-size: .92rem; transition: background .25s, color .25s; }
+.ss .nav button:hover { background: rgba(2, 20, 60, .2); }
+.ss .nav button.here { background: #fff; color: var(--n1); font-weight: 600; }
+.ss .in { padding: 16px; }
+.ss .hd { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 1.08rem; font-weight: 600; }
+.ss .cta { border: 0; background: var(--pr); color: var(--on); border-radius: var(--rad); padding: 6px 15px; font-size: .9rem; font-weight: 600; transition: background .3s; }
+.ss .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+.ss .cd { background: var(--cd); border: 1px solid var(--bd); border-radius: var(--rad); padding: 12px 14px; transition: background .4s, border-color .3s; min-width: 0; }
+.ss .cd small { color: var(--mu); display: block; }
+.ss .cd strong { font-size: 1.3rem; }
+.ss .bars { display: flex; align-items: flex-end; gap: 14px; height: 142px; margin-top: 10px; }
+.ss .bars div { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-size: .78rem; color: var(--mu); min-width: 0; }
+.ss .bars i { display: block; border-radius: 4px 4px 0 0; margin: 0 auto 5px; width: min(100%, 58px); transform-origin: bottom; animation: grow .7s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--k) * 80ms); }
+@keyframes grow { from { transform: scaleY(0); } }
+.ss .login { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(circle at 50% 40%, var(--n2), var(--n1)); overflow: hidden; }
+.ss .login.photo { background: #0a3f94 url('../custom_assets/login-bg.svg') center / cover; }
+.ss .login > img { height: 116px; animation: glow 2.6s ease-in-out infinite; }
+@keyframes glow { 50% { filter: drop-shadow(0 0 24px #7dd3fc); } }
+.ss .form { position: relative; width: min(300px, 86%); background: var(--cd); color: var(--tx); border-radius: 14px; padding: 18px; overflow: hidden; }
+.ss .form::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--accent); }
+.ss .form p { height: 31px; border: 1px solid var(--bd); border-radius: var(--rad); margin: 9px 0; padding: 3px 10px; font-size: .88rem; color: var(--mu); }
+.ss .form .cta { width: 100%; }
+.ss .load { position: absolute; inset: 52px 0 0; display: none; place-items: center; background: var(--bg); z-index: 3; }
+.ss .load.on { display: grid; }
+.ss .load img { width: 92px; }
+.focus-map [data-l] { transition: opacity .35s, box-shadow .35s; }
+.focus-map [data-l].dim { opacity: .22; }
+.focus-map [data-l].lit { box-shadow: 0 0 0 4px var(--orange); border-radius: 9px; }
+
+/* ---- Tab 3: default vs ours ---- */
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.part { border: 0; background: var(--card); border-radius: 12px; padding: 12px; text-align: left; transition: background .2s, transform .2s; }
+.part:hover { background: var(--raised); transform: translateY(-2px); }
+.part b { display: block; font-size: 1.08rem; margin-bottom: 8px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.side { border-radius: 9px; overflow: hidden; }
+.side small { display: block; padding: 3px 9px; font-size: .8rem; background: #55637d; color: #fff; }
+.side.our small { background: #0b5fb8; }
+.art { display: grid; grid-template-rows: 100%; place-items: center; height: 96px; background: #fff; color: #27313f; overflow: hidden; }
+.art > * { zoom: var(--z, 1); }
+.art img { max-width: 88%; display: block; }
+.art.n { background: linear-gradient(100deg, #0a3f94, #0a6cbf); color: #fff; }
+.art .tb { display: flex; align-items: center; gap: 6px; background: #dfe5ee; border-radius: 7px 7px 0 0; padding: 6px 10px; font-size: .78rem; white-space: nowrap; }
+.art .tb img { width: 15px; height: 15px; }
+.art .bt { border-radius: 4px; padding: 6px 14px; font-size: .85rem; font-weight: 600; color: #fff; background: #2893b3; }
+.art .bs { display: flex; align-items: flex-end; gap: 6px; height: 64px; }
+.art .bs i { width: 15px; border-radius: 3px 3px 0 0; }
+.art .nv { display: flex; gap: 2px; font-size: .76rem; }
+.art .nv span { padding: 3px 7px; border-radius: 6px; }
+.art .dk { width: 100%; height: 100%; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; zoom: 1; }
+.art .dk i { border-radius: 6px; }
+.art .lg { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; zoom: 1; }
+.art .lg img { height: 36%; }
+.art .lg span { width: 74px; max-width: 60%; height: 38%; border-radius: 5px; background: #fff; border: 1px solid #ccd5e0; display: flex; flex-direction: column; justify-content: center; gap: 9%; padding: 0 8px; }
+.art .lg span i { height: 16%; border-radius: 2px; background: #e3e9f0; } .art .lg span i:last-child { background: var(--b); }
+dialog { width: min(1040px, 94vw); margin: auto; border: 0; border-radius: 16px; padding: 24px; background: var(--card); color: var(--text); }
+dialog[open] { animation: rise .3s ease-out; }
+dialog::backdrop { background: rgba(6, 14, 32, .75); }
+dialog .art { height: 280px; --z: 2.6; }
+dialog .art > img { zoom: 1; height: 58% !important; object-fit: contain; }
+dialog .side small { font-size: 1rem; padding: 6px 14px; }
+dialog .side.our { animation: slide .5s .15s backwards cubic-bezier(.2, .8, .3, 1); }
+@keyframes slide { from { opacity: 0; transform: translateX(50px); } }
+dialog .art .lg span { width: 210px; }
+.bighead { justify-content: space-between; margin-bottom: 16px; }
+dialog code { color: var(--sky); overflow-wrap: anywhere; }
+
+/* ---- Tab 4: steps ---- */
+.steps { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 20px; }
+.steps button { border: 0; background: var(--card); border-radius: 9px; padding: 8px 6px; font-size: .88rem; line-height: 1.25; color: var(--soft); transition: background .2s; }
+.steps b { display: block; font-size: 1.15rem; }
+.steps button.done { background: #1d4a56; color: #d3f7e9; }
+.steps button.on { background: #fff; color: #0a3f94; }
+.lesson { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 28px; align-items: start; }
+.lesson h3 { font-size: 1.02rem; color: var(--sky); margin: 16px 0 4px; }
+.lesson ul { padding-left: 1.15em; }
+.lesson li { margin: 5px 0; }
+.scene { background: var(--deep); border-radius: 14px; padding: 20px; min-height: 370px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.win { background: #f7f9fc; color: #1c2a3f; border-radius: 10px; overflow: hidden; min-height: 290px; }
+.win header { background: #dfe8f3; padding: 8px 12px; font-size: .85rem; overflow-wrap: anywhere; }
+.win header b { display: block; font-size: .95rem; }
+.item { display: flex; align-items: center; gap: 9px; margin: 6px 8px; padding: 6px 9px; border-radius: 7px; font-size: .92rem; overflow-wrap: anywhere; transition: background .3s, opacity .4s; }
+.item::before { content: ''; flex: none; width: 19px; height: 15px; border-radius: 3px; background: #f3b23c; }
+.item.f::before { width: 13px; height: 17px; background: #3e8ed0; }
+.item.sel { background: #cfe5fb; }
+.item.new { background: #c9f2dd; animation: pop .4s cubic-bezier(.2, .9, .3, 1.3); }
+.item.wait { visibility: hidden; }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+.ghost { position: fixed; z-index: 50; background: #fff; color: #1c2a3f; border-radius: 8px; padding: 7px 13px; font-size: .92rem; box-shadow: 0 10px 26px rgba(0, 0, 0, .45); pointer-events: none; white-space: nowrap; }
+.tick { display: flex; gap: 12px; align-items: center; background: var(--card); border-radius: 10px; padding: 12px 15px; margin-bottom: 10px; opacity: .4; transition: opacity .3s; }
+.tick::before { content: ''; flex: none; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--line); }
+.tick.ok { opacity: 1; }
+.tick.ok::before { content: '✓'; border: 0; background: var(--green); color: #0b2b22; display: grid; place-items: center; font-weight: 700; animation: pop .35s; }
+.yaml { font: .95rem/1.75 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.yaml div { padding: 0 8px; border-radius: 5px; }
+.yaml .add { opacity: 0; }
+.yaml .add.in { opacity: 1; background: #1d4a56; animation: rise .35s; }
+.p1, .p2, .p3 { border-radius: 4px; padding: 1px 3px; transition: background .3s, color .3s; }
+.p1.lit { background: #ffc248; color: #2b1d00; } .p2.lit { background: #7dd3fc; color: #06263a; } .p3.lit { background: #f9a8d4; color: #41082a; }
+.legend { display: grid; gap: 8px; margin-top: 16px; font-size: .98rem; }
+.legend div { opacity: 0; transition: opacity .4s; }
+.legend .in { opacity: 1; }
+.cmd { font: .95rem/1.8 var(--mono); background: #05080f; border-radius: 9px; padding: 16px; min-height: 225px; margin-top: 14px; }
+.cmd .g { color: var(--green); }
+.alt { display: block; background: #05080f; border-radius: 9px; padding: 12px 16px; overflow-wrap: anywhere; }
+.dbl { animation: dbl .5s 2; }
+@keyframes dbl { 50% { transform: scale(.94); background: #9ccaf7; } }
+.foot { margin-top: 20px; }
+
+/* ---- Tab 5: simulator ---- */
+.sim { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 26px; align-items: start; }
+.ctl label.f { display: block; margin-bottom: 14px; font-size: .95rem; }
+.ctl input[type=text] { width: 100%; background: var(--deep); border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px; margin-top: 4px; }
+.ctl input[type=color] { width: 48px; height: 40px; border: 0; background: none; padding: 0; }
+.ctl input[type=range] { width: 100%; accent-color: #5cbdf8; }
+.sw { display: flex; align-items: center; gap: 11px; padding: 7px 0; cursor: pointer; }
+.sw input { appearance: none; flex: none; width: 44px; height: 24px; border-radius: 12px; background: var(--line); position: relative; cursor: pointer; transition: background .2s; }
+.sw input::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.sw input:checked { background: #1d9be0; } .sw input:checked::after { transform: translateX(20px); }
+.sw input:disabled { opacity: .4; }
+.presets { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+.presets .btn { padding: 5px 11px; font-size: .9rem; }
+.ratio { font-size: .92rem; margin: -4px 0 12px; } .ratio.good { color: var(--green); } .ratio.bad { color: var(--red); }
+.out { background: var(--deep); border-radius: 12px; margin-top: 18px; overflow: hidden; }
+.out .row { padding: 10px 14px; background: var(--card); }
+.out pre { padding: 14px; font: .88rem/1.6 var(--mono); overflow: auto; max-height: 330px; }
+
+@media (max-width: 900px) {
+  main { padding: 18px 16px 32px; }
+  .stage, .layers, .lesson, .sim, .duo { grid-template-columns: minmax(0, 1fr); }
+  .wire { width: 4px; height: 40px; margin: 0 auto; }
+  .phases, .parts { grid-template-columns: minmax(0, 1fr); }
+  dialog .art { height: 170px; --z: 1.3; }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .win { min-height: 0; }
+  .chrome .u { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="../custom_assets/logo-dark.svg" alt="Your Brand" />
+  <h1>Rebrand Apache Superset</h1>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" data-tab="concept">1. Concept</button>
+    <button role="tab" data-tab="layers">2. Layers</button>
+    <button role="tab" data-tab="parts">3. Default vs Ours</button>
+    <button role="tab" data-tab="steps">4. Steps</button>
+    <button role="tab" data-tab="sim">5. Simulator</button>
+  </div>
+  <button class="tipbtn" id="tipBtn" title="Shortcut: H"></button>
+</header>
+
+<main>
+  <!-- 1. CONCEPT -->
+  <section class="panel" id="concept" role="tabpanel">
+    <h2>A Docker container is a sealed box</h2>
+    <p class="lead">Superset runs inside the box. Your logo is on Windows, outside it. We need to do three things.</p>
+    <div class="stage" id="stage" data-phase="0">
+      <div class="host">
+        <h3>Windows: your Superset folder</h3>
+        <div class="chip" id="cAssets">custom_assets</div>
+        <div class="thumbs"><img src="../custom_assets/badge.svg" alt="Logo" /><img src="../custom_assets/favicon.svg" alt="Favicon" /><img src="../custom_assets/loading-spinner.svg" alt="Spinner" /></div>
+        <div class="chip" id="cTpl">custom_templates</div>
+        <div class="chip file" id="cConf">superset_config_docker.py</div>
+        <div class="chip file" id="cOver">docker-compose.override.yml</div>
+      </div>
+      <div class="wire"></div>
+      <div class="box" id="box">
+        <div class="window" id="window">window</div>
+        <h3>Docker container</h3>
+        <div class="mini">
+          <div class="bar"><img src="../custom_assets/logo-dark.svg" alt="Your Brand" /><span><img class="def" src="default-superset/superset-logo-horiz.png" alt="Default Superset logo" /></span></div>
+          <div class="body"><i style="height:55%"></i><i style="height:92%"></i><i style="height:70%"></i><i style="height:40%"></i></div>
+        </div>
+      </div>
+    </div>
+    <div class="phases" id="phases">
+      <button data-p="1"><b>1. Share</b><span>Share the folder with the box</span></button>
+      <button data-p="2"><b>2. Tell</b><span>Tell Superset where the logo and colors are</span></button>
+      <button data-p="3"><b>3. Recreate</b><span>Build a new container</span></button>
+    </div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="row">
+      <button class="btn main" id="cNext">Next</button>
+      <button class="btn" id="cRestart">What if we only restart?</button>
+      <button class="btn" id="cReset">Start over</button>
+      <span class="hint tip"><kbd>←</kbd> <kbd>→</kbd> keys also work</span>
+    </div>
+  </section>
+
+  <!-- 2. LAYERS -->
+  <section class="panel" id="layers" role="tabpanel">
+    <h2>The 4 layers of branding</h2>
+    <p class="lead tip">Click a layer to see which part of Superset it changes.</p>
+    <div class="layers">
+      <ol id="layerList"></ol>
+      <div class="browser focus-map" id="map">
+        <div class="chrome"><span class="t" data-l="1"><img src="../custom_assets/favicon.svg" alt="" />Your Brand</span><span class="u">localhost:8088/superset/dashboard/5/</span></div>
+        <div class="ss" id="mapSs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DEFAULT VS OURS -->
+  <section class="panel" id="parts" role="tabpanel">
+    <h2>Default Superset vs our brand</h2>
+    <p class="lead tip">Click any component to enlarge it and see which setting changes it.</p>
+    <div class="parts" id="partGrid"></div>
+    <dialog id="big" aria-labelledby="bigT">
+      <div class="row bighead"><h2 id="bigT"></h2><button class="btn" id="bigX">Close</button></div>
+      <div class="pair" id="bigPair"></div>
+      <p class="say" id="bigSay" style="margin-top:16px"></p>
+      <div class="row"><button class="btn" id="bigP">Back</button><button class="btn main" id="bigN">Next</button><code id="bigSet"></code></div>
+    </dialog>
+  </section>
+
+  <!-- 4. STEPS -->
+  <section class="panel" id="steps" role="tabpanel">
+    <div class="steps" id="stepNav"></div>
+    <div class="lesson">
+      <div id="lessonText" aria-live="polite"></div>
+      <div class="scene" id="scene"></div>
+    </div>
+    <div class="row foot">
+      <button class="btn" id="sPrev">Back</button>
+      <button class="btn main" id="sNext">Next step</button>
+      <button class="btn" id="sReplay">Replay animation</button>
+      <span class="hint tip"><kbd>←</kbd> <kbd>→</kbd> change step, <kbd>R</kbd> replay</span>
+    </div>
+  </section>
+
+  <!-- 5. SIMULATOR -->
+  <section class="panel" id="sim" role="tabpanel">
+    <div class="sim">
+      <div class="ctl">
+        <h2 style="margin-bottom:14px">Try your own brand</h2>
+        <div class="presets" id="presets"></div>
+        <label class="f">App name<input type="text" id="iName" maxlength="28" /></label>
+        <label class="f">Primary color<span class="row" style="margin-top:4px"><input type="color" id="iColor" /><code id="iHex"></code></span></label>
+        <p class="ratio" id="ratio"></p>
+        <label class="f">Corner radius: <span id="radV"></span>px<input type="range" id="iRad" min="0" max="16" /></label>
+        <label class="sw"><input type="checkbox" id="iDark" />Dark mode</label>
+        <label class="sw"><input type="checkbox" id="iDeep" />Compare with a darker navy</label>
+        <label class="sw"><input type="checkbox" id="iFix" checked />Navigation highlight fix</label>
+        <div class="row" style="margin-top:12px"><button class="btn" id="bLogin">Login page</button><button class="btn" id="bSpin">Spinner</button></div>
+      </div>
+      <div>
+        <div class="browser">
+          <div class="chrome"><span class="t" id="simTab"></span><span class="u" id="simUrl"></span></div>
+          <div class="ss" id="simSs"></div>
+        </div>
+        <div class="out">
+          <div class="row"><button class="btn" data-out="py">Python config</button><button class="btn" data-out="css">CSS navbar</button><button class="btn main" id="bCopy">Copy</button></div>
+          <pre id="code" tabindex="0"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STOP = Symbol('stop');
+let runId = 0;
+
+/* Runs one animation at a time. Starting a new one cancels the old one. */
+async function play(fn) {
+  const id = ++runId;
+  document.querySelectorAll('.ghost').forEach(g => g.remove());
+  const wait = async ms => { await new Promise(r => setTimeout(r, calm ? 0 : ms)); if (id !== runId) throw STOP; };
+  try { await fn(wait); } catch (e) { if (e !== STOP) throw e; }
+}
+/* Flies a copy of a file from one place to another. */
+async function fly(from, to, wait) {
+  if (calm) return;
+  const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), g = document.createElement('div');
+  g.className = 'ghost'; g.textContent = from.textContent; document.body.append(g);
+  g.style.left = a.left + 'px'; g.style.top = a.top + 'px';
+  const dx = b.left - a.left, dy = b.top - a.top;
+  g.animate([{ transform: 'none' }, { transform: `translate(${dx * .5}px, ${dy * .5 - 60}px) scale(1.06)` }, { transform: `translate(${dx}px, ${dy}px)` }], { duration: 850, easing: 'ease-in-out', fill: 'forwards' });
+  try { await wait(870); } finally { g.remove(); }
+}
+
+/* ---------- Tab 1 ---------- */
+const says = [
+  'Superset cannot see your logo yet. The box is sealed, and your files are outside.',
+  'The override file asks for a window to this folder. For now it is only a plan. The window is not there yet.',
+  'The config file tells Superset where the logo is, which colors to use, and how dark mode should look.',
+  'The old box is gone. The new one was built with the window, so Superset can now see everything!'
+];
+let phase = 0;
+function setPhase(p) {
+  phase = p; $('stage').dataset.phase = p; $('say').textContent = says[p];
+  document.querySelectorAll('#phases button').forEach(b => b.classList.toggle('on', +b.dataset.p === p));
+  $('cOver').classList.toggle('hot', p === 1); $('cAssets').classList.toggle('hot', p === 1 || p === 3);
+  $('cTpl').classList.toggle('hot', p === 1 || p === 3); $('cConf').classList.toggle('hot', p === 2);
+  $('cNext').disabled = p === 3;
+}
+function goPhase(p) {
+  const box = $('box'); box.className = 'box';
+  play(async wait => {
+    if (p < 3) { setPhase(p); if (p === 2) { await wait(200); await fly($('cConf'), $('window'), wait); } return; }
+    setPhase(2); $('say').textContent = 'Removing the old container...';
+    box.classList.add('leave'); await wait(600);
+    box.className = 'box enter'; setPhase(3); await wait(650);
+    box.className = 'box'; await fly($('cAssets'), $('window'), wait);
+  });
+}
+$('phases').onclick = e => { const b = e.target.closest('button'); if (b) goPhase(+b.dataset.p); };
+$('cNext').onclick = () => goPhase(Math.min(3, phase + 1));
+$('cReset').onclick = () => goPhase(0);
+$('cRestart').onclick = () => play(async wait => {
+  const box = $('box'); box.className = 'box'; if (phase === 3 || phase === 0) setPhase(2);
+  $('say').textContent = 'Restarting...'; await wait(300);
+  box.classList.add('shake'); await wait(800); box.className = 'box';
+  $('say').textContent = 'It is still the same old box, so there is no window. A window can only be added while the box is being built. We need Recreate.';
+});
+
+/* ---------- Superset mock ---------- */
+const DATA = { revenue: '₹1.99 Cr', profit: '₹38.8 L', orders: '5,384', cats: [['Electronics', 8505], ['Fashion', 4046], ['Home & Kitchen', 2797], ['Beauty & Care', 2433], ['Groceries', 2152]] };
+const NAV = ['Home', 'Dashboards', 'Charts', 'Datasets', 'SQL'];
+const URLS = { Home: '/superset/welcome/', Dashboards: '/superset/dashboard/5/', Charts: '/chart/list/', Datasets: '/tablemodelview/list/', SQL: '/sqllab/' };
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PAL = ['#0284C7', '#EA6A00', '#DB4C86', '#C2850C', '#0A9396', '#CF5F14', '#8468F2', '#159A6B'];
+function mock({ brand, here, palette }) {
+  const max = Math.max(...DATA.cats.map(c => c[1]));
+  return `<div class="nav" data-l="4"><span class="brand" data-l="2">${brand}</span>${NAV.map(n => `<button type="button" data-nav="${n}" class="${n === here ? 'here' : ''}">${n}</button>`).join('')}</div>
+  <div class="in"><div class="hd"><span>NovaRetail Sales Overview</span><button type="button" class="cta" data-l="2">Edit dashboard</button></div>
+  <div class="kpis"><div class="cd" data-l="2"><small>Revenue</small><strong>${DATA.revenue}</strong></div><div class="cd" data-l="2"><small>Profit</small><strong>${DATA.profit}</strong></div><div class="cd" data-l="2"><small>Orders</small><strong>${DATA.orders}</strong></div></div>
+  <div class="cd"><small>Revenue by category</small><div class="bars" data-l="3">${DATA.cats.map((c, i) => `<div><i style="--k:${i};height:${c[1] / max * 82}%;background:${palette[i % palette.length]}"></i>${c[0]}</div>`).join('')}</div></div></div>`;
+}
+const LOGO = '<img src="../custom_assets/logo-dark.svg" alt="Your Brand" />';
+
+/* ---------- Tab 2 ---------- */
+const LAYERS = [
+  ['Basic branding', 'App name and browser tab icon', 'APP_NAME, FAVICONS', '<img src="../custom_assets/favicon.svg" alt="" />'],
+  ['Theme', 'Logo, spinner, buttons, background, dark mode', 'THEME_DEFAULT, THEME_DARK', '<img src="../custom_assets/loading-spinner.svg" alt="" />'],
+  ['Chart colors', 'Colors inside bar, pie and line charts', 'EXTRA_CATEGORICAL_COLOR_SCHEMES', '<i style="background:conic-gradient(#0284c7 0 35%,#ea6a00 0 62%,#db4c86 0 82%,#c2850c 0)"></i>'],
+  ['Custom CSS', 'Navbar look, highlight, login page', 'brand-theme.css', '<img src="../custom_assets/badge.svg" alt="" />']
+];
+$('layerList').innerHTML = LAYERS.map((l, i) => `<li><button type="button" data-l="${i + 1}"><em>${l[3]}</em><b>${i + 1}. ${l[0]}</b><span>${l[1]}</span><code>${l[2]}</code></button></li>`).join('');
+$('mapSs').innerHTML = mock({ brand: LOGO, here: 'Dashboards', palette: PAL });
+function setLayer(n) {
+  document.querySelectorAll('#layerList button').forEach(b => b.classList.toggle('on', +b.dataset.l === n));
+  document.querySelectorAll('#map [data-l]').forEach(e => {
+    const mine = +e.dataset.l === n, holds = !!e.querySelector(`[data-l="${n}"]`);
+    e.classList.toggle('lit', mine); e.classList.toggle('dim', !mine && !holds);
+  });
+}
+let layer = 1;
+$('layerList').onclick = e => { const b = e.target.closest('button'); if (b) setLayer(layer = +b.dataset.l); };
+
+/* ---------- Tab 3: default vs ours ---------- */
+const D = 'default-superset/', C = '../custom_assets/';
+const bars = cs => `<div class="bs">${[60, 95, 74, 42, 55].map((h, i) => `<i style="height:${h}%;background:${cs[i]}"></i>`).join('')}</div>`;
+const nav = (on, col) => `<div class="nv">${['Home', 'Dashboards', 'Charts'].map((x, i) => `<span style="${on && i === 1 ? 'background:#fff;color:#0a3f94;font-weight:600' : 'color:' + col}">${x}</span>`).join('')}</div>`;
+/* name, default art, our art, our art class, setting, explanation */
+const PARTS = [
+  ['Logo', `<img src="${D}superset-logo-horiz.png" alt="Superset logo" />`, `<img src="${C}logo-dark.svg" alt="Your Brand logo" />`, 'n', 'brandLogoUrl, brandLogoHeight', 'Top left of the navbar. The navbar is blue, so we use the logo with white text.'],
+  ['Favicon', `<img src="${D}favicon.png" alt="Superset favicon" style="height:52px" />`, `<img src="${C}favicon.svg" alt="Your Brand favicon" style="height:52px" />`, '', 'FAVICONS', 'The small icon on the browser tab. It shows at about 16 pixels, so it has only a symbol and no text.'],
+  ['App name', `<div class="tb"><img src="${D}favicon.png" alt="" />Superset</div>`, `<div class="tb"><img src="${C}favicon.svg" alt="" />Your Brand</div>`, '', 'APP_NAME', 'The name written on the browser tab.'],
+  ['Loading spinner', `<img src="${D}loading.svg" alt="Superset spinner" style="height:62px" />`, `<img src="${C}loading-spinner.svg" alt="Your Brand spinner" style="height:62px" />`, '', 'brandSpinnerUrl', 'Shown while a chart loads. It is an SVG, so it stays sharp on every screen.'],
+  ['Buttons and links', '<div class="bt">Edit dashboard</div>', '<div class="bt" style="background:#0369a1;border-radius:9px">Edit dashboard</div>', '', 'colorPrimary, colorLink, borderRadius', 'One brand color sets the look of buttons, links and active tabs.'],
+  ['Dark mode', '<div class="dk" style="background:#000"><i style="background:#141414"></i><i style="background:#141414"></i></div>', '<div class="dk" style="background:#162540"><i style="background:#1e3050;border:1px solid #48628f"></i><i style="background:#1e3050;border:1px solid #48628f"></i></div>', '', 'THEME_DARK', 'Dark does not mean black. Cards are a little lighter than the page, so they stand out.'],
+  ['Chart colors', bars(['#1FA8C9', '#454E7C', '#5AC189', '#FF7F44', '#666666']), bars(PAL), '', 'EXTRA_CATEGORICAL_COLOR_SCHEMES', 'The colors inside charts. This setting is separate from the button color.'],
+  ['Navigation highlight', nav(false, '#27313f'), nav(true, '#fff'), 'n', 'head_custom_extra.html, brand-theme.css', 'With a dashboard open, default Superset highlights nothing. Ours shows the current section in white.'],
+  ['Login page', `<div class="lg" style="background:#f5f5f5;--b:#2893b3"><span><i></i><i></i><i></i></span></div>`, `<div class="lg" style="background:#0a3f94 url(${C}login-bg.svg) center/cover;--b:#0369a1"><img src="${C}badge.svg" alt="Your Brand logo" /><span><i></i><i></i><i></i></span></div>`, '', 'brand-theme.css', 'The first thing a user sees. It is changed with CSS, not with theme settings.']
+];
+const pair = p => `<div class="side"><small>Default</small><div class="art">${p[1]}</div></div><div class="side our"><small>Ours</small><div class="art ${p[3]}">${p[2]}</div></div>`;
+$('partGrid').innerHTML = PARTS.map((p, i) => `<button type="button" class="part" data-i="${i}"><b>${p[0]}</b><div class="pair">${pair(p)}</div></button>`).join('');
+let part = 0;
+function showPart(i) {
+  part = (i + PARTS.length) % PARTS.length; const p = PARTS[part];
+  $('bigT').textContent = p[0]; $('bigPair').innerHTML = pair(p); $('bigSay').textContent = p[5]; $('bigSet').textContent = p[4];
+  if (!$('big').open) $('big').showModal();
+}
+$('partGrid').onclick = e => { const b = e.target.closest('button'); if (b) showPart(+b.dataset.i); };
+$('bigP').onclick = () => showPart(part - 1); $('bigN').onclick = () => showPart(part + 1); $('bigX').onclick = () => $('big').close();
+
+/* ---------- Tab 4: steps ---------- */
+const it = (n, cls = '') => `<div class="item ${/\./.test(n) ? 'f' : ''} ${cls}">${n}</div>`;
+const duo = (lp, li, rp, ri) => `<div class="duo"><div class="win"><header><b>Left: downloaded folder</b>${lp}</header>${li}</div><div class="win"><header><b>Right: your Superset</b>${rp}</header>${ri}</div></div>`;
+const L = 'branding-and-theming', R = 'C:\\superset';
+const copyScene = (names, lp, rp, others, mine) => ({
+  html: duo(lp, others.map(o => it(o)).join('') + names.map(n => it(n, 'src')).join(''), rp, mine.map(o => it(o)).join('') + names.map(n => it(n, 'wait dst')).join('')),
+  async run(wait, el) {
+    await wait(700);
+    const s = el.querySelectorAll('.src'), d = el.querySelectorAll('.dst');
+    for (let i = 0; i < s.length; i++) { s[i].classList.add('sel'); await wait(500); await fly(s[i], d[i], wait); d[i].classList.remove('wait'); d[i].classList.add('new'); await wait(350); }
+  }
+});
+const ticks = list => ({
+  html: list.map(t => `<div class="tick">${t}</div>`).join(''),
+  async run(wait, el) { for (const t of el.querySelectorAll('.tick')) { await wait(750); t.classList.add('ok'); } }
+});
+const STEPS = [
+  { t: 'Get ready', kya: ['Open Docker Desktop and check that <code>superset_app</code> is running', 'Download the ZIP from GitHub, then Extract All', 'Open two File Explorer windows side by side', 'Turn on file name extensions'],
+    kyun: 'Most of the work is copying from left to right. If extensions are hidden, <code>file.yml</code> and <code>file.yml.txt</code> look the same.',
+    s: ticks(['Docker Desktop: <b>superset_app</b> Running', 'Code → Download ZIP → Extract All', 'Left: downloaded folder. Right: Superset folder', 'View → Show → File name extensions']) },
+  { t: 'Backup', kya: ['Select the override file, press Ctrl + C, then Ctrl + V', 'Double-click <code>backup-database.bat</code>'],
+    kyun: 'The override file may hold your own settings. The database holds your dashboards, charts and users. Back up first, then make changes.',
+    s: { html: duo(L + '\\windows-tools', it('apply-branding.bat') + it('backup-database.bat', 'bat'), R, it('docker-compose.override.yml', 'ov') + it('docker-compose.override - Copy.yml', 'wait cp') + '<header style="margin-top:22px"><b>SupersetBackups</b>in your user folder</header>' + it('superset_&lt;date&gt;.dump', 'wait dump')),
+      async run(wait, el) { const q = c => el.querySelector(c); await wait(700); q('.ov').classList.add('sel'); await wait(500); await fly(q('.ov'), q('.cp'), wait); q('.cp').classList.replace('wait', 'new'); await wait(800); q('.bat').classList.add('sel', 'dbl'); await wait(1100); q('.dump').classList.replace('wait', 'new'); } } },
+  { t: 'Logo and images', kya: ['Copy the <code>custom_assets</code> folder', 'Paste it in the right window'],
+    kyun: 'Superset needs the logo, favicon, spinner and login page files. Small icons need less detail, so the favicon has no text.',
+    s: copyScene(['custom_assets'], L, R, ['custom_templates', 'docker', 'windows-tools'], ['docker', 'docker-compose.override.yml']) },
+  { t: 'Config file', kya: ['Left: <code>docker</code> → <code>pythonpath_dev</code>', 'Copy <code>superset_config_docker.py</code>', 'Paste it in the same folder on the right'],
+    kyun: 'Superset imports a file with this name automatically. We never touch the core file, so our settings stay safe after an update.',
+    s: copyScene(['superset_config_docker.py'], L + '\\docker\\pythonpath_dev', R + '\\docker\\pythonpath_dev', [], ['superset_config.py']) },
+  { t: 'CSS and highlight', kya: ['Copy the <code>custom_templates</code> folder', 'Paste it next to <code>custom_assets</code>'],
+    kyun: 'The theme cannot restyle the login page or navbar. Superset also does not highlight the menu when a dashboard is open. This file fixes both.',
+    s: copyScene(['custom_templates'], L, R, ['custom_assets', 'docker', 'windows-tools'], ['custom_assets', 'docker', 'docker-compose.override.yml']) },
+  { t: 'Share folders', kya: ['Open the override file in Notepad', 'Add the <code>volumes</code> lines', 'Use spaces, not tabs. Then press Ctrl + S'],
+    kyun: 'This line asks for a window in the box. The <code>/custom</code> at the end matters. Without it, Superset\'s own icons would be hidden.',
+    s: { html: `<div class="yaml"><div>  superset:</div><div>    # keep any lines you already have here</div><div class="add">    volumes:</div><div class="add">      - <span class="p1">./custom_assets</span>:<span class="p2">/app/superset/static/assets/images/custom</span>:<span class="p3">ro</span></div><div class="add">      - ./custom_templates/head_custom_extra.html:/app/superset/templates/head_custom_extra.html:ro</div></div>
+      <div class="legend"><div><span class="p1 lit">Windows</span> folder</div><div><span class="p2 lit">Container</span> path where it appears</div><div><span class="p3 lit">ro</span> Read-only: the container cannot change it</div></div>
+      <p class="hint" style="margin-top:14px"><code>superset-worker</code> needs only the <code>custom_assets</code> line.</p>`,
+      async run(wait, el) { for (const a of el.querySelectorAll('.add')) { await wait(700); a.classList.add('in'); } for (let i = 1; i < 4; i++) { await wait(900); el.querySelector('.yaml .p' + i).classList.add('lit'); el.querySelectorAll('.legend div')[i - 1].classList.add('in'); } } } },
+  { t: 'Apply', kya: ['Open <code>windows-tools</code>', 'Double-click <code>apply-branding.bat</code>', 'Wait for "Done"'],
+    kyun: 'A restart cannot add a window, so we need a new container. This file builds it, and finds the right compose file for you.',
+    s: { html: `<div class="win" style="min-height:0"><header><b>windows-tools</b></header>${it('apply-branding.bat', 'bat')}${it('backup-database.bat')}</div><div class="cmd" id="cmd"></div><p class="hint" style="margin:14px 0 6px">Prefer Command Prompt? Run this in your Superset folder instead:</p><code class="alt">docker compose -f docker-compose-non-dev.yml -f docker-compose.override.yml up -d --no-deps --no-build --force-recreate superset superset-worker</code>`,
+      async run(wait, el) {
+        const c = el.querySelector('.cmd'), add = (t, k = '') => c.insertAdjacentHTML('beforeend', `<div class="${k}">${t}</div>`);
+        await wait(700); el.querySelector('.bat').classList.add('sel', 'dbl'); await wait(1100);
+        add('[1/3] Checking the compose files...'); await wait(1000); add('[2/3] Recreating Superset...'); await wait(700);
+        add('&nbsp;Container superset_app Recreated'); await wait(350); add('&nbsp;Container superset_worker Recreated'); await wait(700);
+        add('[3/3] Waiting for Superset to be ready...'); await wait(1300); add('Done. Open http://localhost:8088 and press Ctrl + Shift + R.', 'g');
+      } } },
+  { t: 'Verify', kya: ['Open <code>localhost:8088</code>', 'Press Ctrl + Shift + R', 'Open the logo address on its own'],
+    kyun: 'The browser remembers old images, so do a hard refresh. Separate checks show which step went wrong.',
+    s: ticks(['Your badge on the login page', 'Your icon and name on the browser tab <b>(Step 4 works)</b>', 'The logo address opens <b>(Steps 6 and 7 work)</b>', 'Dashboards stays highlighted on an open dashboard <b>(Step 5 works)</b>', 'Dark mode is slate blue, not black']) }
+];
+let step = 0;
+$('stepNav').innerHTML = STEPS.map((s, i) => `<button type="button" data-i="${i}"><b>${i + 1}</b>${s.t}</button>`).join('');
+function showStep(i) {
+  step = Math.max(0, Math.min(7, i)); const s = STEPS[step];
+  document.querySelectorAll('#stepNav button').forEach((b, k) => { b.classList.toggle('on', k === step); b.classList.toggle('done', k < step); });
+  $('lessonText').innerHTML = `<h2>Step ${step + 1}: ${s.t}</h2><h3>What</h3><ul>${s.kya.map(k => `<li>${k}</li>`).join('')}</ul><h3>Why</h3><p>${s.kyun}</p>`;
+  $('scene').innerHTML = s.s.html; $('sPrev').disabled = step === 0; $('sNext').disabled = step === 7;
+  history.replaceState(null, '', '#steps-' + (step + 1));
+  play(wait => s.s.run(wait, $('scene')));
+}
+$('stepNav').onclick = e => { const b = e.target.closest('button'); if (b) showStep(+b.dataset.i); };
+$('sPrev').onclick = () => showStep(step - 1); $('sNext').onclick = () => showStep(step + 1); $('sReplay').onclick = () => showStep(step);
+
+/* ---------- Tab 5: simulator ---------- */
+const PRESETS = [
+  { name: 'Your Brand', color: '#0369A1', dark: '#5CBDF8', nav: ['#0A3F94', '#0B5FB8', '#0A6CBF'], pal: PAL },
+  { name: 'FinTrack Analytics', color: '#047857', pal: ['#059669', '#D97706', '#0284C7', '#BE4B86', '#7C6CE0'] },
+  { name: 'HealthPulse', color: '#BE123C', pal: ['#E11D48', '#0284C7', '#C2850C', '#0A9396', '#8468F2'] }
+];
+let sim = { ...PRESETS[0], here: 'Dashboards', view: 'dash', out: 'py' };
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('').toUpperCase();
+const lum = h => rgb(h).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+const own = () => sim.name === PRESETS[0].name;
+/* Darkens a color until white text on it is readable. */
+const readable = c => { while (contrast(c, '#FFFFFF') < 4.5) c = mix(c, '#000000', .08); return c; };
+const navColors = () => sim.nav || (c => [mix(c, '#000000', .38), mix(c, '#000000', .18), c])(readable(sim.color));
+const darkPrimary = () => { if (sim.dark) return sim.dark; let c = sim.color; while (contrast(c, '#0B1B3B') < 5.5) c = mix(c, '#FFFFFF', .1); return c; };
+$('presets').innerHTML = PRESETS.map((p, i) => `<button type="button" class="btn" data-i="${i}">${p.name}</button>`).join('');
+function drawSim() {
+  const dark = $('iDark').checked, el = $('simSs'), n = navColors(), pr = dark ? darkPrimary() : sim.color;
+  el.className = 'ss' + (dark ? ' dark' : '') + (dark && $('iDeep').checked ? ' deep' : '');
+  el.style.setProperty('--pr', pr); el.style.setProperty('--n1', n[0]); el.style.setProperty('--n2', n[2]); el.style.setProperty('--rad', $('iRad').value + 'px');
+  const init = (sim.name.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2) || 'BI').toUpperCase(), label = sim.name || 'Superset';
+  const brand = own() ? LOGO : `<span class="mark">${esc(init)}</span>${esc(label)}`;
+  /* Default Superset highlights only addresses that start with /dashboard, /chart and so on. */
+  const url = sim.view === 'login' ? '/login/' : URLS[sim.here], known = $('iFix').checked || !url.startsWith('/superset/');
+  const login = sim.view === 'login' ? `<div class="login ${own() ? 'photo' : ''}" style="top:52px">${own() ? '<img src="../custom_assets/badge.svg" alt="Your Brand logo" />' : `<span class="mark" style="width:74px;height:74px;font-size:1.6rem">${esc(init)}</span>`}<div class="form"><b>Sign in</b><p>Username</p><p>Password</p><button type="button" class="cta" data-login>Sign in</button></div></div>` : '';
+  el.innerHTML = mock({ brand, here: sim.view === 'login' || !known ? '' : sim.here, palette: sim.pal }) + login + '<div class="load"><img src="../custom_assets/loading-spinner.svg" alt="Loading" /></div>';
+  $('simTab').innerHTML = (own() ? '<img src="../custom_assets/favicon.svg" alt="" />' : `<i style="background:${sim.color}"></i>`) + esc(label);
+  $('simUrl').textContent = 'localhost:8088' + url;
+  $('iHex').textContent = sim.color.toUpperCase(); $('radV').textContent = $('iRad').value; $('iDeep').disabled = !dark;
+  $('bLogin').textContent = sim.view === 'login' ? 'Dashboard' : 'Login page';
+  const cr = contrast(pr, dark ? '#0B1B3B' : '#FFFFFF');
+  $('ratio').className = 'ratio ' + (cr >= 4.5 ? 'good' : 'bad');
+  $('ratio').textContent = `Button text contrast ${cr.toFixed(1)}:1. ` + (cr >= 4.5 ? 'Easy to read.' : 'It should be at least 4.5. Pick a darker color.');
+  drawCode();
+}
+function drawCode() {
+  const n = navColors(), q = JSON.stringify(sim.name), a = '/static/assets/images/custom/';
+  $('code').textContent = sim.out === 'css'
+    ? `/* brand-theme.css: the three navbar shades, at the top of the file */\n:root {\n  --brand-blue-1: ${n[0].toLowerCase()};\n  --brand-blue-2: ${n[1].toLowerCase()};\n  --brand-blue-3: ${n[2].toLowerCase()};\n}`
+    : `# Change these settings in superset_config_docker.py\nAPP_NAME = ${q}\n\n# THEME_DEFAULT["token"]\n"brandAppName": ${q},\n"brandLogoUrl": "${a}logo-dark.svg",\n"brandSpinnerUrl": CUSTOM_SPINNER_URL,\n"colorPrimary": "${sim.color.toUpperCase()}",\n"colorLink": "${sim.color.toUpperCase()}",\n"borderRadius": ${$('iRad').value},\n\n# THEME_DARK["token"]\n"colorPrimary": "${darkPrimary()}",\n"colorBgLayout": "#162540",\n"colorBgContainer": "#1E3050",\n\n# Chart colors\nBRAND_CHART_COLORS = [\n${sim.pal.map(c => `    "${c}",`).join('\n')}\n]`;
+  document.querySelectorAll('[data-out]').forEach(b => b.style.background = b.dataset.out === sim.out ? '#0b5fb8' : '');
+}
+function preset(i) { sim = { ...PRESETS[i], here: sim.here, view: sim.view, out: sim.out }; $('iName').value = sim.name; $('iColor').value = sim.color.toLowerCase(); drawSim(); }
+$('presets').onclick = e => { const b = e.target.closest('button'); if (b) preset(+b.dataset.i); };
+$('iName').oninput = e => { sim.name = e.target.value.trim(); drawSim(); };
+$('iColor').oninput = e => { sim.color = e.target.value.toUpperCase(); sim.nav = sim.dark = null; sim.pal = [sim.color, ...PAL.filter(c => c !== sim.color).slice(1)]; drawSim(); };
+for (const id of ['iRad', 'iDark', 'iDeep', 'iFix']) $(id).oninput = drawSim;
+$('bLogin').onclick = () => { sim.view = sim.view === 'login' ? 'dash' : 'login'; drawSim(); };
+const spin = () => play(async wait => { const l = document.querySelector('#simSs .load'); l.classList.add('on'); try { await wait(calm ? 0 : 2400); } finally { l.classList.remove('on'); } });
+$('bSpin').onclick = () => { if (sim.view === 'login') { sim.view = 'dash'; drawSim(); } spin(); };
+$('simSs').onclick = e => { const b = e.target.closest('[data-nav]'); if (e.target.closest('[data-login]')) { sim.view = 'dash'; sim.here = 'Dashboards'; drawSim(); spin(); } else if (b) { sim.here = b.dataset.nav; sim.view = 'dash'; drawSim(); } };
+document.querySelectorAll('[data-out]').forEach(b => b.onclick = () => { sim.out = b.dataset.out; drawCode(); });
+$('bCopy').onclick = async () => {
+  let ok = true; try { await navigator.clipboard.writeText($('code').textContent); } catch { ok = false; getSelection().selectAllChildren($('code')); }
+  $('bCopy').textContent = ok ? 'Copied' : 'Press Ctrl + C'; setTimeout(() => $('bCopy').textContent = 'Copy', 1600);
+};
+
+/* ---------- Tabs and keyboard ---------- */
+let tab = '';
+function openTab(id) {
+  tab = id; runId++;
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === id));
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id));
+  if (id !== 'steps') history.replaceState(null, '', '#' + id);
+  ({ concept: () => goPhase(0), layers: () => setLayer(layer), steps: () => showStep(step), sim: drawSim, parts: () => {} })[id]();
+  scrollTo(0, 0);
+}
+document.querySelector('.tabs').onclick = e => { const b = e.target.closest('button'); if (b) openTab(b.dataset.tab); };
+addEventListener('keydown', e => {
+  if (e.target.matches('input, pre') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (e.key.toLowerCase() === 'h') setTips(document.body.classList.contains('notips'));
+  else if (d && $('big').open) showPart(part + d);
+  else if (d && tab === 'concept') goPhase(Math.max(0, Math.min(3, phase + d)));
+  else if (d && tab === 'layers') setLayer(layer = Math.max(1, Math.min(4, layer + d)));
+  else if (d && tab === 'steps') { if (STEPS[step + d]) showStep(step + d); }
+  else if (e.key.toLowerCase() === 'r' && tab === 'steps') showStep(step);
+});
+/* Tips can be hidden for recording. The browser remembers the choice. */
+function setTips(show) {
+  document.body.classList.toggle('notips', !show); $('tipBtn').textContent = show ? 'Hide tips' : 'Show tips';
+  try { localStorage.setItem('explorer-tips', show ? 'on' : 'off'); } catch {}
+}
+$('tipBtn').onclick = () => setTips(document.body.classList.contains('notips'));
+let savedTips = null; try { savedTips = localStorage.getItem('explorer-tips'); } catch {}
+setTips(savedTips !== 'off');
+$('iName').value = sim.name; $('iColor').value = sim.color.toLowerCase(); $('iRad').value = 10;
+const start = location.hash.slice(1).split('-');
+if (start[0] === 'steps' && +start[1]) step = Math.max(0, Math.min(7, +start[1] - 1));
+openTab(['concept', 'layers', 'parts', 'steps', 'sim'].includes(start[0]) ? start[0] : 'concept');
+</script>
+</body>
+</html>

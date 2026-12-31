@@ -1,0 +1,31 @@
+order_date,region,city,category,channel,orders,revenue_inr,profit_inr,avg_discount_pct
+2026-01-05,South,Bengaluru,Electronics,Online,142,1245000,211650,8.5
+2026-01-05,West,Mumbai,Fashion,Store,198,684000,150480,12.0
+2026-01-05,North,Delhi,Home & Kitchen,Online,115,492000,98400,10.2
+2026-01-05,South,Hyderabad,Electronics,Online,129,1120000,190400,7.8
+2026-01-05,West,Pune,Groceries,App,310,415000,62250,5.0
+2026-01-12,East,Kolkata,Fashion,Store,154,538000,118360,11.5
+2026-01-12,South,Chennai,Home & Kitchen,Online,108,465000,93000,9.0
+2026-01-12,West,Ahmedabad,Beauty & Care,App,176,372000,104160,6.5
+2026-01-12,North,Jaipur,Fashion,Store,122,428000,89880,13.0
+2026-01-12,South,Bengaluru,Beauty & Care,App,214,518000,145040,6.0
+2026-01-19,West,Mumbai,Electronics,Online,168,1490000,253300,8.0
+2026-01-19,North,Delhi,Groceries,App,345,468000,70200,4.5
+2026-01-19,South,Hyderabad,Fashion,Store,162,574000,126280,10.8
+2026-01-19,West,Pune,Home & Kitchen,Online,96,412000,82400,9.5
+2026-01-19,East,Kolkata,Electronics,Online,118,985000,157600,9.2
+2026-02-02,South,Bengaluru,Groceries,App,390,542000,86720,4.2
+2026-02-02,West,Mumbai,Beauty & Care,App,235,589000,164920,5.8
+2026-02-02,North,Delhi,Electronics,Online,156,1380000,234600,8.4
+2026-02-02,South,Chennai,Fashion,Store,148,512000,107520,11.0
+2026-02-02,West,Ahmedabad,Home & Kitchen,Online,104,448000,89600,8.8
+2026-02-09,North,Jaipur,Groceries,App,264,349000,52350,5.2
+2026-02-09,South,Hyderabad,Beauty & Care,App,189,456000,127680,6.4
+2026-02-09,West,Pune,Electronics,Online,134,1195000,203150,7.5
+2026-02-09,East,Kolkata,Home & Kitchen,Online,92,398000,75620,10.0
+2026-02-09,South,Bengaluru,Fashion,Online,228,815000,187450,9.8
+2026-02-16,West,Mumbai,Home & Kitchen,Store,131,582000,116400,8.2
+2026-02-16,North,Delhi,Beauty & Care,App,205,498000,139440,6.1
+2026-02-16,South,Chennai,Electronics,Online,125,1090000,185300,8.1
+2026-02-16,West,Ahmedabad,Fashion,Store,141,495000,103950,11.2
+2026-02-16,East,Kolkata,Groceries,App,285,378000,56700,4.8

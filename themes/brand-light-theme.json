@@ -1,0 +1,29 @@
+{
+  "token": {
+    "brandAppName": "Your Brand",
+    "brandLogoAlt": "Your Brand Logo",
+    "brandLogoUrl": "/static/assets/images/custom/logo-dark.svg",
+    "brandLogoHeight": "36px",
+    "brandLogoMargin": "10px 0",
+    "brandLogoHref": "/superset/welcome/",
+    "brandSpinnerUrl": "/static/assets/images/custom/loading-spinner.svg",
+    "colorPrimary": "#0369A1",
+    "colorLink": "#0369A1",
+    "colorSuccess": "#047857",
+    "colorWarning": "#F59E0B",
+    "colorError": "#EF4444",
+    "colorInfo": "#0EA5E9",
+    "borderRadius": 10,
+    "fontFamily": "Inter, 'Segoe UI', Helvetica, Arial, sans-serif",
+    "colorEditorSelection": "#D6EEFB",
+    "colorBgLayout": "#EEF5FC",
+    "colorPrimaryBg": "#E0F2FE",
+    "colorPrimaryBgHover": "#BAE6FD",
+    "colorTextTertiary": "#5B6776",
+    "colorTextPlaceholder": "#667282",
+    "colorSuccessText": "#047857",
+    "colorSuccessBg": "#E3F8EE",
+    "colorSuccessBorder": "#8FDDBB"
+  },
+  "algorithm": "default"
+}

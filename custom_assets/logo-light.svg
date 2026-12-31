@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 44" width="170" height="44" role="img" aria-label="Your Brand">
+  <circle cx="22" cy="22" r="21" fill="#0B2A66" stroke="#6FD0F3" stroke-width="1.5"/>
+  <g transform="translate(5.5 5.5) scale(0.75)"><rect x="9" y="27" width="6" height="9" rx="1.5" fill="#38BDF8"/><rect x="19" y="21" width="6" height="15" rx="1.5" fill="#FFA900"/><rect x="29" y="14" width="6" height="22" rx="1.5" fill="#FF7A00"/><path d="M8 20 18 12l6 3 10-8" fill="none" stroke="#6FD0F3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="52" y="29" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.4" fill="#021B52">Your <tspan fill="#0369A1">Brand</tspan></text>
+</svg>

@@ -1,0 +1,21 @@
+# =============================================================================
+# Docker Compose Override for Custom Static Assets (Logo, Favicon, Spinner)
+# =============================================================================
+# Place this file in your Superset folder, next to the main compose file.
+#
+# Why an override file?
+# - You NEVER have to edit Apache Superset's core compose files!
+# - Mounting a subfolder (/custom) avoids overwriting Superset's built-in images.
+#
+# To apply it, see Step 7 in SETUP_GUIDE.md
+# =============================================================================
+
+services:
+  superset:
+    volumes:
+      - ./custom_assets:/app/superset/static/assets/images/custom:ro
+      - ./custom_templates/head_custom_extra.html:/app/superset/templates/head_custom_extra.html:ro
+
+  superset-worker:
+    volumes:
+      - ./custom_assets:/app/superset/static/assets/images/custom:ro

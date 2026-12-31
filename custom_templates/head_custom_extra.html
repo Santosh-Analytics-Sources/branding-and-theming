@@ -1,0 +1,31 @@
+{# Loads the custom stylesheet on every page. Raise v=2 after editing the CSS. #}
+<link rel="stylesheet" href="{{ assets_prefix }}/static/assets/images/custom/brand-theme.css?v=2" />
+{# Marks the current section so the CSS can highlight it in the navbar.
+   Superset 6.1 misses some pages, such as an open dashboard (/superset/dashboard/...). #}
+<script nonce="{{ macros.get_nonce() }}">
+  (function () {
+    var rules = [
+      ['home', /\/superset\/welcome(\/|$)/],
+      ['dashboards', /\/dashboard\//],
+      ['charts', /\/(chart|explore)(\/|$)/],
+      ['datasets', /\/(tablemodelview|dataset)\//],
+      ['sql', /\/(sqllab|savedqueryview)(\/|$)/]
+    ];
+    var root = document.documentElement;
+    function update() {
+      var hit = rules.find(function (r) { return r[1].test(location.pathname); });
+      if (hit) root.setAttribute('data-brand-section', hit[0]);
+      else root.removeAttribute('data-brand-section');
+    }
+    ['pushState', 'replaceState'].forEach(function (name) {
+      var original = history[name];
+      history[name] = function () {
+        var result = original.apply(this, arguments);
+        update();
+        return result;
+      };
+    });
+    window.addEventListener('popstate', update);
+    update();
+  })();
+</script>
